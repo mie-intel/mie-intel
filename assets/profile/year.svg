@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="982" viewBox="0 0 840 982" role="img" aria-labelledby="title">
-<<<<<<< HEAD
-<title id="title">My 2026 · @mie-intel. 1,827 contributions, 17-day longest streak. Best month May, best weekday Mon. 8 stars. Primary languages by repository: JavaScript 23%, TypeScript 17%, Python 15%, C++ 12%, Other 33%. Through 2026-12-19.</title>
-=======
 <title id="title">mieintel. 1,830 contributions, 17-day longest streak. Best month May, best weekday Mon. 8 stars. Primary languages by repository: JavaScript 23%, TypeScript 17%, Python 15%, C++ 12%, Rust 6%, Other 27%. Through 2026-12-19.</title>
->>>>>>> c8fb4a5 (fix: README)
 <style>text{font-family:Arial,Helvetica,sans-serif}.big{font-family:"Arial Black",Arial,sans-serif;font-weight:900;letter-spacing:-.055em}.mono{font-family:"DejaVu Sans Mono",monospace;font-weight:700;letter-spacing:.055em}</style>
 <rect x="0" y="0" width="840" height="982" rx="28" fill="#101010"/>
 <g transform="translate(26 24)">
@@ -20,7 +16,7 @@
 <text x="168" y="113" font-size="82" fill="#f6f3ed" class="big">mieintel</text>
 <rect x="24" y="174" width="438" height="222" rx="28" fill="#d6ff3e"/>
 <text x="47" y="215" font-size="18" fill="#101010" class="mono">CONTRIBUTIONS</text>
-<text x="42" y="315" font-size="100" fill="#101010" class="big">1,827</text>
+<text x="42" y="315" font-size="100" fill="#101010" class="big">1,830</text>
 <rect x="47" y="366" width="25" height="10" rx="3" fill="#91ad2c"/><rect x="80" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="113" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="146" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="179" y="322" width="25" height="54" rx="3" fill="#101010"/><rect x="212" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="245" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="278" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="311" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="344" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="377" y="372" width="25" height="4" rx="3" fill="#91ad2c"/><rect x="410" y="372" width="25" height="4" rx="3" fill="#91ad2c"/>
 <rect x="476" y="174" width="340" height="222" rx="28" fill="#ff50ad"/>
 <text x="498" y="215" font-size="18" fill="#101010" class="mono">LONGEST STREAK</text>
