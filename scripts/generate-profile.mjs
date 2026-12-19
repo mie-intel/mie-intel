@@ -9,20 +9,20 @@ const font = '-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif';
 
 const themes = {
   dark: {
-    background: '#18181A',
-    edge: '#303033',
-    text: '#F5F5F7',
+    background: '#101011',
+    edge: '#555056',
+    text: '#faf7ef',
     muted: '#A1A1AA',
-    green: '#1ED760',
-    glow: '#145C38',
+    green: '#d5ff39',
+    glow: '#30371b',
   },
   light: {
-    background: '#F5F5F7',
+    background: '#faf7ef',
     edge: '#E2E2E7',
     text: '#19191C',
     muted: '#626269',
-    green: '#127B3D',
-    glow: '#C2EBD1',
+    green: '#455800',
+    glow: '#d5ff39',
   },
 };
 
@@ -39,36 +39,45 @@ ${content}
 </svg>\n`;
 }
 
-function hero(theme) {
-  return svg(280, 'Polikarpus Arya Pradhanika — Developer and lifelong learner', `    <defs>
-      <linearGradient id="surface" x1="0" y1="1" x2="1" y2="0">
-        <stop stop-color="${theme.background}"/>
-        <stop offset="1" stop-color="${theme.glow}"/>
-      </linearGradient>
-      <radialGradient id="halo">
-        <stop stop-color="${theme.green}" stop-opacity=".24"/>
-        <stop offset="1" stop-color="${theme.green}" stop-opacity="0"/>
-      </radialGradient>
-      <clipPath id="round"><rect x="1" y="1" width="838" height="278" rx="26"/></clipPath>
-    </defs>
-    <g clip-path="url(#round)">
-      <rect width="840" height="280" fill="url(#surface)"/>
-      <circle cx="742" cy="148" r="222" fill="url(#halo)"/>
-      <g fill="none" stroke="${theme.green}" stroke-width="1.5" opacity=".45">
-        <ellipse cx="740" cy="146" rx="95" ry="95"/>
-        <ellipse cx="740" cy="146" rx="120" ry="120"/>
-        <ellipse cx="740" cy="146" rx="145" ry="145"/>
-        <ellipse cx="740" cy="146" rx="170" ry="170"/>
-        <ellipse cx="740" cy="146" rx="195" ry="195"/>
-      </g>
-      <circle cx="740" cy="146" r="11" fill="${theme.green}"/>
-      <rect x="0" y="0" width="565" height="280" fill="${theme.background}" opacity=".12"/>
-    </g>
-    <rect x="1" y="1" width="838" height="278" rx="26" fill="none" stroke="${theme.edge}"/>
-    <text x="42" y="57" font-size="19" font-weight="600" fill="${theme.green}">@mie-intel</text>
-    <text x="39" y="124" font-size="49" font-weight="700" letter-spacing="-2" fill="${theme.text}">Polikarpus Arya</text>
-    <text x="39" y="179" font-size="49" font-weight="700" letter-spacing="-2" fill="${theme.text}">Pradhanika.</text>
-    <text x="42" y="233" font-size="23" fill="${theme.muted}">Developer &amp; lifelong learner.</text>`);
+function hero(theme, stats, roleCount) {
+  const pixelRows = [
+    '....kkkk....', '...kkkkkk...', '..kkwwwwkk..', '..kwkwwkwk..',
+    '..kwwyywwk..', '...kwyywk...', '..ggwwwwgg..', '.ggwwwwwwgg.',
+    '.kgwwwwwwgk.', '..ggwwwwgg..', '...gggggg...', '..yyy..yyy..',
+  ];
+  const colors = { k: '#151518', w: '#fff9ed', y: '#ff832b', g: '#72717c' };
+  const penguin = pixelRows.flatMap((row, y) => Array.from(row, (cell, x) =>
+    colors[cell] ? `<rect x="${48 + x * 9}" y="${42 + y * 9}" width="9" height="9" fill="${colors[cell]}"/>` : ''
+  )).join('');
+  const levels = [
+    ['Easy', stats.easy, '#c6b3ff'], ['Medium', stats.medium, '#ff792d'], ['Hard', stats.hard, '#3944f5'],
+  ];
+  const tiles = levels.map(([label, count, color], index) => {
+    const x = 24 + index * 268;
+    return `<g transform="translate(${x} 363)">
+      <rect width="256" height="75" rx="20" fill="${color}"/>
+      <text x="20" y="46" class="label" fill="${index === 2 ? '#fff' : '#101011'}">${label.toUpperCase()}</text>
+      <text x="232" y="53" text-anchor="end" class="count" fill="${index === 2 ? '#fff' : '#101011'}">${count}</text></g>`;
+  }).join('');
+  return svg(462, 'Polikarpus Arya Pradhanika — Developer and lifelong learner', `<style>
+    .label {font: bold 18px monospace; letter-spacing: 1px}
+    .count {font: 900 48px Arial,sans-serif}
+  </style>
+  <rect width="840" height="462" rx="26" fill="${theme.background}"/>
+  <rect x="24" y="18" width="156" height="156" rx="38" fill="#d4c8fc"/>${penguin}
+  <g fill="${theme.text}"><text x="202" y="56" class="label">@mie-intel</text>
+  <text x="199" y="110" font-size="49" font-weight="900" letter-spacing="-2">Polikarpus Arya Pradhanika</text>
+  <text x="202" y="147" font-size="24">Developer &amp; lifelong learner</text></g>
+  <g fill="#101011">
+  <rect x="24" y="192" width="451" height="159" rx="26" fill="#d5ff39"/>
+  <text x="46" y="231" class="label">LEETCODE SOLVED</text>
+  <text x="42" y="327" font-size="98" font-weight="900">${stats.solved}</text>
+  <path d="m362 268-20 20 20 20m46-40 20 20-20 20m-13-52-18 64" stroke="currentColor" stroke-width="8" fill="none"/>
+  <rect x="487" y="192" width="329" height="159" rx="26" fill="#ff51ac"/>
+  <text x="509" y="231" class="label">LEADERSHIP ROLES</text>
+  <text x="505" y="327" font-size="98" font-weight="900">${roleCount}</text>
+  <path d="M745 264q0 30 30 33-30 3-30 33-2-30-32-33 30-3 32-33Z"/></g>
+  ${tiles}`);
 }
 
 function wrap(value, limit) {
@@ -93,16 +102,18 @@ function experienceCard(experience, theme) {
     ...(experience.period ? wrap(experience.period, 52) : []),
     ...(experience.description ? wrap(experience.description, 64) : []),
   ];
-  const roleStart = 48;
+  const roleStart = 80;
   const detailStart = roleStart + (roleLines.length - 1) * 37 + 37;
   const height = detailStart + (detailLines.length - 1) * 30 + 28;
   const roleText = roleLines.map((line, index) =>
-    `    <text x="30" y="${roleStart + index * 37}" font-size="32" font-weight="650" letter-spacing="-.7" fill="${theme.text}">${escape(line)}</text>`);
+    `    <text x="38" y="${roleStart + index * 37}" font-size="36" font-weight="800" letter-spacing="-.7" fill="${theme.text}">${escape(line)}</text>`);
   const details = detailLines.map((line, index) =>
-    `    <text x="30" y="${detailStart + index * 30}" font-size="23" fill="${theme.muted}">${escape(line)}</text>`);
+    `    <text x="38" y="${detailStart + index * 30}" font-size="23" fill="${theme.muted}">${escape(line)}</text>`);
   const arrow = experience.url ? `    <circle cx="792" cy="42" r="21" fill="${theme.glow}"/>\n    <path d="M784 50l16-16m-13 0h13v13" fill="none" stroke="${theme.green}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : '';
 
   return svg(height, `${experience.role} at ${experience.organization}`, `    <rect x="1" y="1" width="838" height="${height - 2}" rx="20" fill="${theme.background}" stroke="${theme.edge}"/>
+<rect x="16" y="20" width="6" height="${height - 40}" rx="3" fill="${theme.green}"/>
+    <text x="38" y="35" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="2" fill="${theme.green}">WORK EXPERIENCE</text>
 ${roleText.join('\n')}
 ${details.join('\n')}
 ${arrow}`);
@@ -118,6 +129,7 @@ function picture(name, alt, url) {
 }
 
 const experiences = JSON.parse(await readFile(resolve(root, 'data/experience.json'), 'utf8'));
+const { leetcode } = JSON.parse(await readFile(resolve(root, 'stats.json'), 'utf8'));
 const ids = new Set();
 for (const experience of experiences) {
   if (typeof experience.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(experience.id) || ids.has(experience.id)) {
@@ -134,7 +146,7 @@ for (const experience of experiences) {
 
 await mkdir(assets, { recursive: true });
 for (const [name, theme] of Object.entries(themes)) {
-  await writeFile(resolve(assets, `hero-${name}.svg`), hero(theme));
+  await writeFile(resolve(assets, `hero-${name}.svg`), hero(theme, leetcode, experiences.length));
   for (const experience of experiences) {
     await writeFile(resolve(assets, `experience-${experience.id}-${name}.svg`), experienceCard(experience, theme));
   }

@@ -1,34 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="462" viewBox="0 0 840 462" role="img" aria-labelledby="title">
   <title id="title">Polikarpus Arya Pradhanika — Developer and lifelong learner</title>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
-    <defs>
-      <linearGradient id="surface" x1="0" y1="1" x2="1" y2="0">
-        <stop stop-color="#F5F5F7"/>
-        <stop offset="1" stop-color="#C2EBD1"/>
-      </linearGradient>
-      <radialGradient id="halo">
-        <stop stop-color="#127B3D" stop-opacity=".24"/>
-        <stop offset="1" stop-color="#127B3D" stop-opacity="0"/>
-      </radialGradient>
-      <clipPath id="round"><rect x="1" y="1" width="838" height="278" rx="26"/></clipPath>
-    </defs>
-    <g clip-path="url(#round)">
-      <rect width="840" height="280" fill="url(#surface)"/>
-      <circle cx="742" cy="148" r="222" fill="url(#halo)"/>
-      <g fill="none" stroke="#127B3D" stroke-width="1.5" opacity=".45">
-        <ellipse cx="740" cy="146" rx="95" ry="95"/>
-        <ellipse cx="740" cy="146" rx="120" ry="120"/>
-        <ellipse cx="740" cy="146" rx="145" ry="145"/>
-        <ellipse cx="740" cy="146" rx="170" ry="170"/>
-        <ellipse cx="740" cy="146" rx="195" ry="195"/>
-      </g>
-      <circle cx="740" cy="146" r="11" fill="#127B3D"/>
-      <rect x="0" y="0" width="565" height="280" fill="#F5F5F7" opacity=".12"/>
-    </g>
-    <rect x="1" y="1" width="838" height="278" rx="26" fill="none" stroke="#E2E2E7"/>
-    <text x="42" y="57" font-size="19" font-weight="600" fill="#127B3D">@mie-intel</text>
-    <text x="39" y="124" font-size="49" font-weight="700" letter-spacing="-2" fill="#19191C">Polikarpus Arya</text>
-    <text x="39" y="179" font-size="49" font-weight="700" letter-spacing="-2" fill="#19191C">Pradhanika.</text>
-    <text x="42" y="233" font-size="23" fill="#626269">Developer &amp; lifelong learner.</text>
+<style>
+    .label {font: bold 18px monospace; letter-spacing: 1px}
+    .count {font: 900 48px Arial,sans-serif}
+  </style>
+  <rect width="840" height="462" rx="26" fill="#faf7ef"/>
+  <rect x="24" y="18" width="156" height="156" rx="38" fill="#d4c8fc"/><rect x="84" y="42" width="9" height="9" fill="#151518"/><rect x="93" y="42" width="9" height="9" fill="#151518"/><rect x="102" y="42" width="9" height="9" fill="#151518"/><rect x="111" y="42" width="9" height="9" fill="#151518"/><rect x="75" y="51" width="9" height="9" fill="#151518"/><rect x="84" y="51" width="9" height="9" fill="#151518"/><rect x="93" y="51" width="9" height="9" fill="#151518"/><rect x="102" y="51" width="9" height="9" fill="#151518"/><rect x="111" y="51" width="9" height="9" fill="#151518"/><rect x="120" y="51" width="9" height="9" fill="#151518"/><rect x="66" y="60" width="9" height="9" fill="#151518"/><rect x="75" y="60" width="9" height="9" fill="#151518"/><rect x="84" y="60" width="9" height="9" fill="#fff9ed"/><rect x="93" y="60" width="9" height="9" fill="#fff9ed"/><rect x="102" y="60" width="9" height="9" fill="#fff9ed"/><rect x="111" y="60" width="9" height="9" fill="#fff9ed"/><rect x="120" y="60" width="9" height="9" fill="#151518"/><rect x="129" y="60" width="9" height="9" fill="#151518"/><rect x="66" y="69" width="9" height="9" fill="#151518"/><rect x="75" y="69" width="9" height="9" fill="#fff9ed"/><rect x="84" y="69" width="9" height="9" fill="#151518"/><rect x="93" y="69" width="9" height="9" fill="#fff9ed"/><rect x="102" y="69" width="9" height="9" fill="#fff9ed"/><rect x="111" y="69" width="9" height="9" fill="#151518"/><rect x="120" y="69" width="9" height="9" fill="#fff9ed"/><rect x="129" y="69" width="9" height="9" fill="#151518"/><rect x="66" y="78" width="9" height="9" fill="#151518"/><rect x="75" y="78" width="9" height="9" fill="#fff9ed"/><rect x="84" y="78" width="9" height="9" fill="#fff9ed"/><rect x="93" y="78" width="9" height="9" fill="#ff832b"/><rect x="102" y="78" width="9" height="9" fill="#ff832b"/><rect x="111" y="78" width="9" height="9" fill="#fff9ed"/><rect x="120" y="78" width="9" height="9" fill="#fff9ed"/><rect x="129" y="78" width="9" height="9" fill="#151518"/><rect x="75" y="87" width="9" height="9" fill="#151518"/><rect x="84" y="87" width="9" height="9" fill="#fff9ed"/><rect x="93" y="87" width="9" height="9" fill="#ff832b"/><rect x="102" y="87" width="9" height="9" fill="#ff832b"/><rect x="111" y="87" width="9" height="9" fill="#fff9ed"/><rect x="120" y="87" width="9" height="9" fill="#151518"/><rect x="66" y="96" width="9" height="9" fill="#72717c"/><rect x="75" y="96" width="9" height="9" fill="#72717c"/><rect x="84" y="96" width="9" height="9" fill="#fff9ed"/><rect x="93" y="96" width="9" height="9" fill="#fff9ed"/><rect x="102" y="96" width="9" height="9" fill="#fff9ed"/><rect x="111" y="96" width="9" height="9" fill="#fff9ed"/><rect x="120" y="96" width="9" height="9" fill="#72717c"/><rect x="129" y="96" width="9" height="9" fill="#72717c"/><rect x="57" y="105" width="9" height="9" fill="#72717c"/><rect x="66" y="105" width="9" height="9" fill="#72717c"/><rect x="75" y="105" width="9" height="9" fill="#fff9ed"/><rect x="84" y="105" width="9" height="9" fill="#fff9ed"/><rect x="93" y="105" width="9" height="9" fill="#fff9ed"/><rect x="102" y="105" width="9" height="9" fill="#fff9ed"/><rect x="111" y="105" width="9" height="9" fill="#fff9ed"/><rect x="120" y="105" width="9" height="9" fill="#fff9ed"/><rect x="129" y="105" width="9" height="9" fill="#72717c"/><rect x="138" y="105" width="9" height="9" fill="#72717c"/><rect x="57" y="114" width="9" height="9" fill="#151518"/><rect x="66" y="114" width="9" height="9" fill="#72717c"/><rect x="75" y="114" width="9" height="9" fill="#fff9ed"/><rect x="84" y="114" width="9" height="9" fill="#fff9ed"/><rect x="93" y="114" width="9" height="9" fill="#fff9ed"/><rect x="102" y="114" width="9" height="9" fill="#fff9ed"/><rect x="111" y="114" width="9" height="9" fill="#fff9ed"/><rect x="120" y="114" width="9" height="9" fill="#fff9ed"/><rect x="129" y="114" width="9" height="9" fill="#72717c"/><rect x="138" y="114" width="9" height="9" fill="#151518"/><rect x="66" y="123" width="9" height="9" fill="#72717c"/><rect x="75" y="123" width="9" height="9" fill="#72717c"/><rect x="84" y="123" width="9" height="9" fill="#fff9ed"/><rect x="93" y="123" width="9" height="9" fill="#fff9ed"/><rect x="102" y="123" width="9" height="9" fill="#fff9ed"/><rect x="111" y="123" width="9" height="9" fill="#fff9ed"/><rect x="120" y="123" width="9" height="9" fill="#72717c"/><rect x="129" y="123" width="9" height="9" fill="#72717c"/><rect x="75" y="132" width="9" height="9" fill="#72717c"/><rect x="84" y="132" width="9" height="9" fill="#72717c"/><rect x="93" y="132" width="9" height="9" fill="#72717c"/><rect x="102" y="132" width="9" height="9" fill="#72717c"/><rect x="111" y="132" width="9" height="9" fill="#72717c"/><rect x="120" y="132" width="9" height="9" fill="#72717c"/><rect x="66" y="141" width="9" height="9" fill="#ff832b"/><rect x="75" y="141" width="9" height="9" fill="#ff832b"/><rect x="84" y="141" width="9" height="9" fill="#ff832b"/><rect x="111" y="141" width="9" height="9" fill="#ff832b"/><rect x="120" y="141" width="9" height="9" fill="#ff832b"/><rect x="129" y="141" width="9" height="9" fill="#ff832b"/>
+  <g fill="#19191C"><text x="202" y="56" class="label">@mie-intel</text>
+  <text x="199" y="110" font-size="49" font-weight="900" letter-spacing="-2">Polikarpus Arya Pradhanika</text>
+  <text x="202" y="147" font-size="24">Developer &amp; lifelong learner</text></g>
+  <g fill="#101011">
+  <rect x="24" y="192" width="451" height="159" rx="26" fill="#d5ff39"/>
+  <text x="46" y="231" class="label">LEETCODE SOLVED</text>
+  <text x="42" y="327" font-size="98" font-weight="900">8</text>
+  <path d="m362 268-20 20 20 20m46-40 20 20-20 20m-13-52-18 64" stroke="currentColor" stroke-width="8" fill="none"/>
+  <rect x="487" y="192" width="329" height="159" rx="26" fill="#ff51ac"/>
+  <text x="509" y="231" class="label">LEADERSHIP ROLES</text>
+  <text x="505" y="327" font-size="98" font-weight="900">2</text>
+  <path d="M745 264q0 30 30 33-30 3-30 33-2-30-32-33 30-3 32-33Z"/></g>
+  <g transform="translate(24 363)">
+      <rect width="256" height="75" rx="20" fill="#c6b3ff"/>
+      <text x="20" y="46" class="label" fill="#101011">EASY</text>
+      <text x="232" y="53" text-anchor="end" class="count" fill="#101011">3</text></g><g transform="translate(292 363)">
+      <rect width="256" height="75" rx="20" fill="#ff792d"/>
+      <text x="20" y="46" class="label" fill="#101011">MEDIUM</text>
+      <text x="232" y="53" text-anchor="end" class="count" fill="#101011">2</text></g><g transform="translate(560 363)">
+      <rect width="256" height="75" rx="20" fill="#3944f5"/>
+      <text x="20" y="46" class="label" fill="#fff">HARD</text>
+      <text x="232" y="53" text-anchor="end" class="count" fill="#fff">3</text></g>
   </g>
 </svg>
