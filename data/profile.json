@@ -1,5 +1,5 @@
 {
-  "intro": "I build for the web with React and Next.js and solve problems in C++.",
+  "intro": "I build software and explore new ways to solve everyday problems.",
   "toolkit": [
     [
       "Languages",
@@ -26,21 +26,16 @@
     [
       [
         "website",
-        "Personal website",
-        "https://paryapradhanika.my.id"
+        "mieintel.dev",
+        "https://mieintel.dev"
       ],
-      [
-        "terminal",
-        "Terminal config",
-        "./config/"
-      ]
-    ],
-    [
       [
         "repositories",
         "Repositories",
         "https://github.com/mie-intel?tab=repositories"
-      ],
+      ]
+    ],
+    [
       [
         "linkedin",
         "LinkedIn",

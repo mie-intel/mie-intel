@@ -5,13 +5,19 @@ const assets = new URL("assets/profile/", root);
 const json = async (path) =>
   JSON.parse(await readFile(new URL(path, root), "utf8"));
 const activity = await json("data/github.json");
-const { leetcode } = await json("stats.json");
 const experience = await json("data/experience.json");
 const profile = await json("data/profile.json");
 const year = Number(activity.asOf.slice(0, 4));
 const ink = "#101010",
   paper = "#f6f3ed";
-const palette = ["#d6ff3e", "#ff50ad", "#cab4ff", "#ff7025", "#353bfa"];
+const palette = [
+  "#d6ff3e",
+  "#ff50ad",
+  "#cab4ff",
+  "#ff7025",
+  "#353bfa",
+  "#65cfba",
+];
 const [lime, pink, lilac, orange, blue] = palette;
 const esc = (s) =>
   String(s).replace(
@@ -93,13 +99,16 @@ const mini = (x, w, color, title, value, fg) =>
 const sorted = Object.entries(activity.languages).sort(
   (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
 );
-const langs =
-  sorted.length > 5
-    ? [
-        ...sorted.slice(0, 4),
-        ["Other", sorted.slice(4).reduce((s, l) => s + l[1], 0)],
-      ]
-    : sorted;
+// Keep Rust visible even when it falls outside the four most common languages.
+const langs = sorted.slice(0, 4);
+const rest = sorted.slice(4);
+const rust = rest.find(([name]) => name === "Rust");
+if (rust) langs.push(rust);
+const remaining = rest.filter(([name]) => name !== "Rust");
+if (remaining.length === 1) langs.push(remaining[0]);
+if (remaining.length > 1) {
+  langs.push(["Other", remaining.reduce((sum, [, count]) => sum + count, 0)]);
+}
 const repoCount = langs.reduce((sum, [, n]) => sum + n, 0);
 let offset = 0;
 const segments = langs
@@ -160,7 +169,7 @@ const avatar = `<g transform="translate(26 24)">
 <circle cx="51" cy="43" r="3"/><circle cx="71" cy="43" r="3"/>
 <path d="M56 48Q62 45 68 48L62 54Z" fill="#ef9432"/>
 <path d="M40 99q13-5 17 4q-8 6-20 2ZM69 102q10-9 20-2l3 5q-14 4-23-3Z" fill="#302f36"/></g>`;
-const summary = `My ${year} · @mie-intel. ${total.toLocaleString("en-US")} contributions, ${longest}-day longest streak. Best month ${month}, best weekday ${day}. ${activity.stars} stars. Primary languages by repository: ${langs.map(([name, n]) => name + " " + Math.round((100 * n) / repoCount) + "%").join(", ")}. Through ${activity.asOf}.`;
+const summary = `mieintel. ${total.toLocaleString("en-US")} contributions, ${longest}-day longest streak. Best month ${month}, best weekday ${day}. ${activity.stars} stars. Primary languages by repository: ${langs.map(([name, n]) => name + " " + Math.round((100 * n) / repoCount) + "%").join(", ")}. Through ${activity.asOf}.`;
 markup.push(
   await card(
     "year",
@@ -170,9 +179,7 @@ markup.push(
     [
       box(0, 0, 840, 982, 28, ink),
       avatar,
-      label(172, 52, "POLIKARPUS ARYA PRADHANIKA", paper, 16),
-      big(166, 115, "My " + year, 80, paper),
-      label(173, 150, "@mie-intel", "#ccbaff"),
+      big(168, 113, "mieintel", 82, paper),
       box(24, 174, 438, 222, 28, lime),
       label(47, 215, "CONTRIBUTIONS"),
       big(42, 315, total.toLocaleString("en-US"), total >= 100000 ? 76 : 100),
@@ -229,31 +236,6 @@ markup.push(
       bio,
   ),
 );
-const levels = [
-  ["Solved", leetcode.solved, lime],
-  ["Easy", leetcode.easy, lilac],
-  ["Medium", leetcode.medium, orange],
-  ["Hard", leetcode.hard, pink],
-];
-markup.push(
-  await card(
-    "leetcode",
-    840,
-    177,
-    "LeetCode · " + levels.map(([l, n]) => l + " " + n).join(", "),
-    box(0, 0, 840, 177, 26, ink) +
-      label(28, 40, "LEETCODE", paper) +
-      levels
-        .map(
-          ([l, n, c], i) =>
-            box(24 + 200 * i, 56, 190, 100, 16, c) +
-            label(38 + 200 * i, 84, l.toUpperCase(), ink, 15) +
-            big(37 + 200 * i, 139, n, 49),
-        )
-        .join(""),
-  ),
-);
-
 function wrap(value, limit) {
   const lines = [];
   for (const word of value.trim().split(/\s+/)) {
@@ -263,37 +245,43 @@ function wrap(value, limit) {
   }
   return lines;
 }
-const ids = new Set();
-for (const [i, job] of experience.entries()) {
-  if (
-    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(job.id) ||
-    ids.has(job.id) ||
-    !job.role?.trim() ||
-    !job.organization?.trim() ||
-    (job.url && !job.url.startsWith("https://"))
-  )
-    throw new Error("Invalid experience: " + job.id);
-  ids.add(job.id);
-  const color = [lilac, orange][i % 2];
-  const roles = wrap(job.role, 29);
-  const details = [job.organization, job.period, job.description]
-    .filter(Boolean)
-    .flatMap((s) => wrap(s, 55));
-  const h = 116 + (roles.length - 1) * 46 + details.length * 29;
+if (experience.length) {
+  let y = 70;
+  const rows = [];
+  const descriptions = [];
+  for (const job of experience) {
+    if (!job.role?.trim() || !job.organization?.trim()) {
+      throw new Error("Each experience needs a role and organization");
+    }
+    if (rows.length) {
+      rows.push(box(32, y - 8, 776, 1, 0, "#a28bcf"));
+      y += 15;
+    }
+    const details = [job.organization, job.period, job.description].filter(
+      Boolean,
+    );
+    descriptions.push([job.role, ...details].join(" — "));
+    rows.push(box(32, y + 9, 12, 12, 4, ink));
+    for (const line of wrap(job.role, 30)) {
+      rows.push(big(62, y + 31, line, 40));
+      y += 44;
+    }
+    for (const line of details.flatMap((text) => wrap(text, 55))) {
+      rows.push(type(64, y + 18, line, 22));
+      y += 28;
+    }
+    y += 18;
+  }
+  const height = y + 8;
   markup.push(
     await card(
-      "experience-" + job.id,
+      "experience",
       840,
-      h,
-      [job.role, ...details].join(" — "),
-      box(0, 0, 840, h, 26, color) +
-        label(30, 37, "WORK EXPERIENCE", ink, 15) +
-        roles.map((s, j) => big(27, 88 + j * 46, s, 46)).join("") +
-        details
-          .map((s, j) => type(30, 75 + roles.length * 46 + j * 29, s, 23))
-          .join("") +
-        (job.url ? type(770, 64, "↗", 42) : ""),
-      job.url,
+      height,
+      "Work experience. " + descriptions.join(". "),
+      box(0, 0, 840, height, 26, lilac) +
+        label(32, 42, "WORK EXPERIENCE") +
+        rows.join("\n"),
     ),
   );
 }

@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - data/**
-      - stats.json
       - scripts/*.mjs
       - assets/profile/**
       - README.md

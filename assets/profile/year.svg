@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="982" viewBox="0 0 840 982" role="img" aria-labelledby="title">
+<<<<<<< HEAD
 <title id="title">My 2026 · @mie-intel. 1,827 contributions, 17-day longest streak. Best month May, best weekday Mon. 8 stars. Primary languages by repository: JavaScript 23%, TypeScript 17%, Python 15%, C++ 12%, Other 33%. Through 2026-12-19.</title>
+=======
+<title id="title">mieintel. 1,830 contributions, 17-day longest streak. Best month May, best weekday Mon. 8 stars. Primary languages by repository: JavaScript 23%, TypeScript 17%, Python 15%, C++ 12%, Rust 6%, Other 27%. Through 2026-12-19.</title>
+>>>>>>> c8fb4a5 (fix: README)
 <style>text{font-family:Arial,Helvetica,sans-serif}.big{font-family:"Arial Black",Arial,sans-serif;font-weight:900;letter-spacing:-.055em}.mono{font-family:"DejaVu Sans Mono",monospace;font-weight:700;letter-spacing:.055em}</style>
 <rect x="0" y="0" width="840" height="982" rx="28" fill="#101010"/>
 <g transform="translate(26 24)">
@@ -13,9 +17,7 @@
 <circle cx="51" cy="43" r="3"/><circle cx="71" cy="43" r="3"/>
 <path d="M56 48Q62 45 68 48L62 54Z" fill="#ef9432"/>
 <path d="M40 99q13-5 17 4q-8 6-20 2ZM69 102q10-9 20-2l3 5q-14 4-23-3Z" fill="#302f36"/></g>
-<text x="172" y="52" font-size="16" fill="#f6f3ed" class="mono">POLIKARPUS ARYA PRADHANIKA</text>
-<text x="166" y="115" font-size="80" fill="#f6f3ed" class="big">My 2026</text>
-<text x="173" y="150" font-size="18" fill="#ccbaff" class="mono">@mie-intel</text>
+<text x="168" y="113" font-size="82" fill="#f6f3ed" class="big">mieintel</text>
 <rect x="24" y="174" width="438" height="222" rx="28" fill="#d6ff3e"/>
 <text x="47" y="215" font-size="18" fill="#101010" class="mono">CONTRIBUTIONS</text>
 <text x="42" y="315" font-size="100" fill="#101010" class="big">1,827</text>
@@ -32,8 +34,8 @@
 <text x="27" y="618" font-size="18" fill="#f6f3ed" class="mono">LANGUAGES</text>
 <text x="812" y="617" font-size="18" fill="#f6f3ed" text-anchor="end" font-weight="bold">Primary language by repository</text>
 <defs><clipPath id="bar"><rect x="26" y="641" width="788" height="28" rx="10"/></clipPath></defs>
-<g clip-path="url(#bar)"><rect x="26" y="641" width="181.84615384615384" height="28" rx="0" fill="#d6ff3e"/><rect x="207.84615384615384" y="641" width="136.3846153846154" height="28" rx="0" fill="#ff50ad"/><rect x="344.2307692307692" y="641" width="121.23076923076923" height="28" rx="0" fill="#cab4ff"/><rect x="465.46153846153845" y="641" width="90.9230769230769" height="28" rx="0" fill="#ff7025"/><rect x="556.3846153846154" y="641" width="257.61538461538464" height="28" rx="0" fill="#353bfa"/></g>
-<rect x="27" y="688" width="15" height="15" rx="4" fill="#d6ff3e"/><text x="51" y="703" font-size="17" fill="#f6f3ed" >JavaScript · 23%</text><rect x="291" y="688" width="15" height="15" rx="4" fill="#ff50ad"/><text x="315" y="703" font-size="17" fill="#f6f3ed" >TypeScript · 17%</text><rect x="555" y="688" width="15" height="15" rx="4" fill="#cab4ff"/><text x="579" y="703" font-size="17" fill="#f6f3ed" >Python · 15%</text><rect x="27" y="718" width="15" height="15" rx="4" fill="#ff7025"/><text x="51" y="733" font-size="17" fill="#f6f3ed" >C++ · 12%</text><rect x="291" y="718" width="15" height="15" rx="4" fill="#353bfa"/><text x="315" y="733" font-size="17" fill="#f6f3ed" >Other · 33%</text>
+<g clip-path="url(#bar)"><rect x="26" y="641" width="181.84615384615384" height="28" rx="0" fill="#d6ff3e"/><rect x="207.84615384615384" y="641" width="136.3846153846154" height="28" rx="0" fill="#ff50ad"/><rect x="344.2307692307692" y="641" width="121.23076923076923" height="28" rx="0" fill="#cab4ff"/><rect x="465.46153846153845" y="641" width="90.9230769230769" height="28" rx="0" fill="#ff7025"/><rect x="556.3846153846154" y="641" width="45.46153846153845" height="28" rx="0" fill="#353bfa"/><rect x="601.8461538461538" y="641" width="212.1538461538462" height="28" rx="0" fill="#65cfba"/></g>
+<rect x="27" y="688" width="15" height="15" rx="4" fill="#d6ff3e"/><text x="51" y="703" font-size="17" fill="#f6f3ed" >JavaScript · 23%</text><rect x="291" y="688" width="15" height="15" rx="4" fill="#ff50ad"/><text x="315" y="703" font-size="17" fill="#f6f3ed" >TypeScript · 17%</text><rect x="555" y="688" width="15" height="15" rx="4" fill="#cab4ff"/><text x="579" y="703" font-size="17" fill="#f6f3ed" >Python · 15%</text><rect x="27" y="718" width="15" height="15" rx="4" fill="#ff7025"/><text x="51" y="733" font-size="17" fill="#f6f3ed" >C++ · 12%</text><rect x="291" y="718" width="15" height="15" rx="4" fill="#353bfa"/><text x="315" y="733" font-size="17" fill="#f6f3ed" >Rust · 6%</text><rect x="555" y="718" width="15" height="15" rx="4" fill="#65cfba"/><text x="579" y="733" font-size="17" fill="#f6f3ed" >Other · 27%</text>
 <rect x="25" y="762" width="790" height="50" rx="18" fill="none" stroke="#66645e" stroke-width="2"/>
 <text x="44" y="794" font-size="16" fill="#f6f3ed" class="mono">ACTIVITY CALENDAR</text>
 <text x="795" y="795" font-size="20" fill="#f6f3ed" text-anchor="end" font-weight="bold">127 active days</text>
