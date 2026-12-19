@@ -1,36 +1,71 @@
-# 💫 Hi! I'm Polikarpus Arya Pradhanika
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/hero-light.svg">
+  <img alt="Polikarpus Arya Pradhanika — Developer and lifelong learner" src="./assets/profile/hero-light.svg" width="100%">
+</picture>
 
-🔭 I was the Head of IT at @itppsmb and the Head of Website at @itporsenigama
+**[Website ↗](https://paryapradhanika.my.id)** &nbsp; · &nbsp; [LinkedIn ↗](https://linkedin.com/in/paryapradhanika) &nbsp; · &nbsp; [Instagram ↗](https://instagram.com/paryapradhanika)
 
-## 🌐 Socials:
+## About
 
-[![Static Badge](https://img.shields.io/badge/website-blue?logo=nextdotjs&labelColor=blue)](https://paryapradhanika.my.id)
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/paryapradhanika) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/paryapradhanika)
+I'm a developer and lifelong learner. I enjoy building for the web, working with technology, and learning something new along the way.
 
-# 💻 Tech Stack:
+## Experience
 
-![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![Webpack](https://img.shields.io/badge/webpack-%238DD6F9.svg?style=for-the-badge&logo=webpack&logoColor=black) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Socket.io](https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&badgeColor=010101) ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white) ![Strapi](https://img.shields.io/badge/strapi-%232E7EEA.svg?style=for-the-badge&logo=strapi&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Yarn](https://img.shields.io/badge/yarn-%232C8EBB.svg?style=for-the-badge&logo=yarn&logoColor=white) ![Green Sock](https://img.shields.io/badge/green%20sock-88CE02?style=for-the-badge&logo=greensock&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+<!-- Add roles in display order (newest first) in data/experience.json.
+     Optional fields are period, description and url. GitHub Actions regenerates the cards after a push to main and daily at 07:17 WIB.
+     For a local preview, run node scripts/generate-profile.mjs. -->
+<!-- EXPERIENCE:START -->
 
-# 📊 GitHub Stats:
+<a href="https://github.com/itppsmb"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/experience-ppsmb-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/experience-ppsmb-light.svg">
+  <img alt="Head of IT — PPSMB" src="./assets/profile/experience-ppsmb-light.svg" width="100%">
+</picture></a>
 
-![](https://github-readme-stats.vercel.app/api?username=mie-intel&theme=onedark&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=mie-intel&theme=onedark&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=mie-intel&theme=onedark&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+<a href="https://github.com/itporsenigama"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/experience-porsenigama-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/experience-porsenigama-light.svg">
+  <img alt="Head of Website — PORSENIGAMA" src="./assets/profile/experience-porsenigama-light.svg" width="100%">
+</picture></a>
 
-## 🏆 GitHub Trophies
+<!-- EXPERIENCE:END -->
 
-![](https://github-profile-trophy.vercel.app/?username=mie-intel&theme=tokyonight&no-frame=true&no-bg=true&margin-w=4)
+## Selected work
 
-### ✍️ Random Dev Quote
+**[Personal website ↗](https://paryapradhanika.my.id)** — My personal space on the web.
 
-![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=tokyonight)
+**[Terminal configuration ↗](./config/)** — My custom Oh My Posh terminal setup.
 
----
+[Explore more repositories →](https://github.com/mie-intel?tab=repositories)
 
-[![](https://visitcount.itsvg.in/api?id=mie-intel&icon=0&color=9)](https://visitcount.itsvg.in)
+## Toolkit
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
-<div align="center">
-  <img  src="./github-user-contribution.svg"
-       alt="snake" />
-</div>
+| | |
+| :--- | :--- |
+| **Languages** | C++ · JavaScript · HTML · Markdown |
+| **Web** | React · Next.js · Tailwind CSS · React Hook Form · GSAP · Socket.IO |
+| **Backend & data** | Firebase · Supabase · Strapi |
+| **Platform & tooling** | Vercel · Webpack · npm · Yarn · Git · GitHub |
+| **Design** | Figma · Canva |
+
+## GitHub activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=mie-intel&amp;show_icons=true&amp;include_all_commits=true&amp;count_private=true&amp;bg_color=18181A&amp;title_color=F5F5F7&amp;text_color=A1A1AA&amp;icon_color=1ED760&amp;border_color=303033&amp;border_radius=16">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=mie-intel&amp;show_icons=true&amp;include_all_commits=true&amp;count_private=true&amp;bg_color=F5F5F7&amp;title_color=19191C&amp;text_color=626269&amp;icon_color=127B3D&amp;border_color=E2E2E7&amp;border_radius=16">
+  <img alt="GitHub statistics for mie-intel" width="49%" src="https://github-readme-stats.vercel.app/api?username=mie-intel&amp;show_icons=true&amp;include_all_commits=true&amp;count_private=true&amp;bg_color=F5F5F7&amp;title_color=19191C&amp;text_color=626269&amp;icon_color=127B3D&amp;border_color=E2E2E7&amp;border_radius=16">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=mie-intel&amp;layout=compact&amp;bg_color=18181A&amp;title_color=F5F5F7&amp;text_color=A1A1AA&amp;border_color=303033&amp;border_radius=16">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=mie-intel&amp;layout=compact&amp;bg_color=F5F5F7&amp;title_color=19191C&amp;text_color=626269&amp;border_color=E2E2E7&amp;border_radius=16">
+  <img alt="Most used languages in mie-intel's repositories" width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mie-intel&amp;layout=compact&amp;bg_color=F5F5F7&amp;title_color=19191C&amp;text_color=626269&amp;border_color=E2E2E7&amp;border_radius=16">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://nirzak-streak-stats.vercel.app/?user=mie-intel&amp;theme=dark&amp;background=18181A&amp;border=303033&amp;stroke=303033&amp;ring=1ED760&amp;fire=1ED760&amp;currStreakLabel=1ED760&amp;sideLabels=A1A1AA&amp;dates=A1A1AA&amp;currStreakNum=F5F5F7&amp;sideNums=F5F5F7&amp;border_radius=16">
+  <source media="(prefers-color-scheme: light)" srcset="https://nirzak-streak-stats.vercel.app/?user=mie-intel&amp;theme=default&amp;background=F5F5F7&amp;border=E2E2E7&amp;stroke=E2E2E7&amp;ring=127B3D&amp;fire=127B3D&amp;currStreakLabel=127B3D&amp;sideLabels=626269&amp;dates=626269&amp;currStreakNum=19191C&amp;sideNums=19191C&amp;border_radius=16">
+  <img alt="Contribution streak for mie-intel" width="100%" src="https://nirzak-streak-stats.vercel.app/?user=mie-intel&amp;theme=default&amp;background=F5F5F7&amp;border=E2E2E7&amp;stroke=E2E2E7&amp;ring=127B3D&amp;fire=127B3D&amp;currStreakLabel=127B3D&amp;sideLabels=626269&amp;dates=626269&amp;currStreakNum=19191C&amp;sideNums=19191C&amp;border_radius=16">
+</picture>
+
+<img src="./github-user-contribution.svg" alt="Animated GitHub contribution calendar" width="100%">

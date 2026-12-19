@@ -1,0 +1,57 @@
+name: Update profile README
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - data/experience.json
+      - scripts/generate-profile.mjs
+      - assets/profile/**
+      - README.md
+      - .github/workflows/profile.yml
+  schedule:
+    # Every day at 07:17 WIB (00:17 UTC).
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-main
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out the latest profile
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Generate README and profile graphics
+        run: node scripts/generate-profile.mjs
+
+      - name: Commit and push generated files
+        run: |
+          git add -- README.md assets/profile
+          if git diff --cached --quiet; then
+            echo 'Profile is already up to date.'
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: regenerate profile README'
+          git push origin HEAD:main

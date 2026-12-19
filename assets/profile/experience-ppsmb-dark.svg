@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="113" viewBox="0 0 840 113" role="img" aria-labelledby="title">
+  <title id="title">Head of IT at PPSMB</title>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+    <rect x="1" y="1" width="838" height="111" rx="20" fill="#18181A" stroke="#303033"/>
+    <text x="30" y="48" font-size="32" font-weight="650" letter-spacing="-.7" fill="#F5F5F7">Head of IT</text>
+    <text x="30" y="85" font-size="23" fill="#A1A1AA">PPSMB</text>
+    <circle cx="792" cy="42" r="21" fill="#145C38"/>
+    <path d="M784 50l16-16m-13 0h13v13" fill="none" stroke="#1ED760" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

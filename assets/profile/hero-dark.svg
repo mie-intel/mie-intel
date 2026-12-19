@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280" role="img" aria-labelledby="title">
+  <title id="title">Polikarpus Arya Pradhanika — Developer and lifelong learner</title>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+    <defs>
+      <linearGradient id="surface" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#18181A"/>
+        <stop offset="1" stop-color="#145C38"/>
+      </linearGradient>
+      <radialGradient id="halo">
+        <stop stop-color="#1ED760" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#1ED760" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="round"><rect x="1" y="1" width="838" height="278" rx="26"/></clipPath>
+    </defs>
+    <g clip-path="url(#round)">
+      <rect width="840" height="280" fill="url(#surface)"/>
+      <circle cx="742" cy="148" r="222" fill="url(#halo)"/>
+      <g fill="none" stroke="#1ED760" stroke-width="1.5" opacity=".45">
+        <ellipse cx="740" cy="146" rx="95" ry="95"/>
+        <ellipse cx="740" cy="146" rx="120" ry="120"/>
+        <ellipse cx="740" cy="146" rx="145" ry="145"/>
+        <ellipse cx="740" cy="146" rx="170" ry="170"/>
+        <ellipse cx="740" cy="146" rx="195" ry="195"/>
+      </g>
+      <circle cx="740" cy="146" r="11" fill="#1ED760"/>
+      <rect x="0" y="0" width="565" height="280" fill="#18181A" opacity=".12"/>
+    </g>
+    <rect x="1" y="1" width="838" height="278" rx="26" fill="none" stroke="#303033"/>
+    <text x="42" y="57" font-size="19" font-weight="600" fill="#1ED760">@mie-intel</text>
+    <text x="39" y="124" font-size="49" font-weight="700" letter-spacing="-2" fill="#F5F5F7">Polikarpus Arya</text>
+    <text x="39" y="179" font-size="49" font-weight="700" letter-spacing="-2" fill="#F5F5F7">Pradhanika.</text>
+    <text x="42" y="233" font-size="23" fill="#A1A1AA">Developer &amp; lifelong learner.</text>
+  </g>
+</svg>
