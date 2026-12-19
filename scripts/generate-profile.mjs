@@ -1,169 +1,319 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-const root = fileURLToPath(new URL('../', import.meta.url));
-const assets = resolve(root, 'assets/profile');
-const width = 840;
-const font = '-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif';
-
-const themes = {
-  dark: {
-    background: '#101011',
-    edge: '#555056',
-    text: '#faf7ef',
-    muted: '#A1A1AA',
-    green: '#d5ff39',
-    glow: '#30371b',
-  },
-  light: {
-    background: '#faf7ef',
-    edge: '#E2E2E7',
-    text: '#19191C',
-    muted: '#626269',
-    green: '#455800',
-    glow: '#d5ff39',
-  },
-};
-
-const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-})[character]);
-
-function svg(height, title, content) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
-  <title id="title">${escape(title)}</title>
-  <g font-family="${font}">
-${content}
-  </g>
+const root = new URL("../", import.meta.url);
+const assets = new URL("assets/profile/", root);
+const json = async (path) =>
+  JSON.parse(await readFile(new URL(path, root), "utf8"));
+const activity = await json("data/github.json");
+const { leetcode } = await json("stats.json");
+const experience = await json("data/experience.json");
+const profile = await json("data/profile.json");
+const year = Number(activity.asOf.slice(0, 4));
+const ink = "#101010",
+  paper = "#f6f3ed";
+const palette = ["#d6ff3e", "#ff50ad", "#cab4ff", "#ff7025", "#353bfa"];
+const [lime, pink, lilac, orange, blue] = palette;
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&apos;",
+      })[c],
+  );
+const box = (x, y, w, h, r, color) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
+function type(x, y, value, size, color = ink, opts = "") {
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" ${opts}>${esc(value)}</text>`;
+}
+const label = (x, y, value, color = ink, size = 18) =>
+  type(x, y, value, size, color, 'class="mono"');
+const big = (x, y, value, size, color = ink) =>
+  type(x, y, value, size, color, 'class="big"');
+const end = (x, y, value, size, color = paper) =>
+  type(x, y, value, size, color, 'text-anchor="end" font-weight="bold"');
+const spark = (x, y, s, color) =>
+  `<path transform="translate(${x} ${y}) scale(${s})" d="M0-20Q2-2 20 0Q2 2 0 20Q-2 2-20 0Q-2-2 0-20" fill="${color}"/>`;
+const markup = [];
+await mkdir(assets, { recursive: true });
+async function card(name, width, height, title, art, url, display = "100%") {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
+<title id="title">${esc(title)}</title>
+<style>text{font-family:Arial,Helvetica,sans-serif}.big{font-family:"Arial Black",Arial,sans-serif;font-weight:900;letter-spacing:-.055em}.mono{font-family:"DejaVu Sans Mono",monospace;font-weight:700;letter-spacing:.055em}</style>
+${art}
 </svg>\n`;
+  await writeFile(new URL(name + ".svg", assets), svg);
+  const img = `<img src="./assets/profile/${name}.svg" width="${display}" alt="${esc(title)}">`;
+  return url ? `<a href="${esc(url)}">${img}</a>` : img;
 }
 
-function hero(theme, stats, roleCount) {
-  const pixelRows = [
-    '....kkkk....', '...kkkkkk...', '..kkwwwwkk..', '..kwkwwkwk..',
-    '..kwwyywwk..', '...kwyywk...', '..ggwwwwgg..', '.ggwwwwwwgg.',
-    '.kgwwwwwwgk.', '..ggwwwwgg..', '...gggggg...', '..yyy..yyy..',
-  ];
-  const colors = { k: '#151518', w: '#fff9ed', y: '#ff832b', g: '#72717c' };
-  const penguin = pixelRows.flatMap((row, y) => Array.from(row, (cell, x) =>
-    colors[cell] ? `<rect x="${48 + x * 9}" y="${42 + y * 9}" width="9" height="9" fill="${colors[cell]}"/>` : ''
-  )).join('');
-  const levels = [
-    ['Easy', stats.easy, '#c6b3ff'], ['Medium', stats.medium, '#ff792d'], ['Hard', stats.hard, '#3944f5'],
-  ];
-  const tiles = levels.map(([label, count, color], index) => {
-    const x = 24 + index * 268;
-    return `<g transform="translate(${x} 363)">
-      <rect width="256" height="75" rx="20" fill="${color}"/>
-      <text x="20" y="46" class="label" fill="${index === 2 ? '#fff' : '#101011'}">${label.toUpperCase()}</text>
-      <text x="232" y="53" text-anchor="end" class="count" fill="${index === 2 ? '#fff' : '#101011'}">${count}</text></g>`;
-  }).join('');
-  return svg(462, 'Polikarpus Arya Pradhanika — Developer and lifelong learner', `<style>
-    .label {font: bold 18px monospace; letter-spacing: 1px}
-    .count {font: 900 48px Arial,sans-serif}
-  </style>
-  <rect width="840" height="462" rx="26" fill="${theme.background}"/>
-  <rect x="24" y="18" width="156" height="156" rx="38" fill="#d4c8fc"/>${penguin}
-  <g fill="${theme.text}"><text x="202" y="56" class="label">@mie-intel</text>
-  <text x="199" y="110" font-size="49" font-weight="900" letter-spacing="-2">Polikarpus Arya Pradhanika</text>
-  <text x="202" y="147" font-size="24">Developer &amp; lifelong learner</text></g>
-  <g fill="#101011">
-  <rect x="24" y="192" width="451" height="159" rx="26" fill="#d5ff39"/>
-  <text x="46" y="231" class="label">LEETCODE SOLVED</text>
-  <text x="42" y="327" font-size="98" font-weight="900">${stats.solved}</text>
-  <path d="m362 268-20 20 20 20m46-40 20 20-20 20m-13-52-18 64" stroke="currentColor" stroke-width="8" fill="none"/>
-  <rect x="487" y="192" width="329" height="159" rx="26" fill="#ff51ac"/>
-  <text x="509" y="231" class="label">LEADERSHIP ROLES</text>
-  <text x="505" y="327" font-size="98" font-weight="900">${roleCount}</text>
-  <path d="M745 264q0 30 30 33-30 3-30 33-2-30-32-33 30-3 32-33Z"/></g>
-  ${tiles}`);
+const monthly = Array(12).fill(0),
+  weekdays = Array(7).fill(0);
+let total = 0,
+  current = 0,
+  longest = 0;
+for (const [i, count] of activity.days.entries()) {
+  const date = new Date(Date.UTC(year, 0, 1 + i));
+  monthly[date.getUTCMonth()] += count;
+  weekdays[date.getUTCDay()] += count;
+  total += count;
+  current = count ? current + 1 : 0;
+  longest = Math.max(longest, current);
 }
+function best(names, counts) {
+  return total ? names.split(" ")[counts.indexOf(Math.max(...counts))] : "—";
+}
+const month = best("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", monthly);
+const day = best("Sun Mon Tue Wed Thu Fri Sat", weekdays);
+const monthlyBars = monthly
+  .map((n, i) => {
+    const h = Math.max(4, Math.round((54 * n) / Math.max(1, ...monthly)));
+    return box(
+      47 + i * 33,
+      376 - h,
+      25,
+      h,
+      3,
+      n && n === Math.max(...monthly) ? ink : "#91ad2c",
+    );
+  })
+  .join("");
+const streakMarks = Array.from({ length: 7 }, (_, i) =>
+  box(498 + i * 37, 353, 29, 23, 7, i < longest ? ink : "#bb3680"),
+).join("");
+const mini = (x, w, color, title, value, fg) =>
+  box(x, 412, w, 158, 28, color) +
+  label(x + 23, 452, title, fg) +
+  big(x + 21, 546, value, 74, fg);
+
+const sorted = Object.entries(activity.languages).sort(
+  (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+);
+const langs =
+  sorted.length > 5
+    ? [
+        ...sorted.slice(0, 4),
+        ["Other", sorted.slice(4).reduce((s, l) => s + l[1], 0)],
+      ]
+    : sorted;
+const repoCount = langs.reduce((sum, [, n]) => sum + n, 0);
+let offset = 0;
+const segments = langs
+  .map(([, n], i) => {
+    const x = offset;
+    offset += (788 * n) / repoCount;
+    return box(26 + x, 641, offset - x, 28, 0, palette[i]);
+  })
+  .join("");
+const legend = langs
+  .map(([name, n], i) => {
+    const x = 27 + (i % 3) * 264,
+      y = 703 + Math.floor(i / 3) * 30;
+    return (
+      box(x, y - 15, 15, 15, 4, palette[i]) +
+      type(
+        x + 24,
+        y,
+        `${name} · ${Math.round((100 * n) / repoCount)}%`,
+        17,
+        paper,
+      )
+    );
+  })
+  .join("");
+const first = new Date(Date.UTC(year, 0, 1)).getUTCDay();
+const cells = activity.days
+  .map((count, i) => {
+    const pos = first + i;
+    const shade =
+      count === 0
+        ? "#26272a"
+        : count < 3
+          ? "#485822"
+          : count < 7
+            ? "#7a9632"
+            : count < 12
+              ? "#accd38"
+              : lime;
+    return box(
+      29 + Math.floor(pos / 7) * 14.5,
+      825 + (pos % 7) * 14,
+      11.5,
+      11.5,
+      3,
+      shade,
+    );
+  })
+  .join("");
+const avatar = `<g transform="translate(26 24)">
+<rect width="122" height="122" rx="29" fill="#ccbaff"/>
+<ellipse cx="63" cy="103" rx="38" ry="5" fill="#a494cc"/>
+<path d="M37 63Q18 74 20 87Q24 93 36 80M84 60Q104 73 103 86Q99 92 87 79" fill="#46444f"/>
+<path d="M35 56Q31 21 59 17Q88 13 89 53L94 78Q98 104 65 105Q29 106 31 84Z" fill="#555361"/>
+<ellipse cx="62" cy="74" rx="23" ry="27" fill="#e2dfdf"/>
+<ellipse cx="61" cy="43" rx="27" ry="26" fill="#181820"/>
+<path d="M40 44Q40 27 54 35Q60 43 66 35Q82 26 83 44Q83 60 62 62Q40 60 40 44" fill="#fffaf0"/>
+<circle cx="51" cy="43" r="3"/><circle cx="71" cy="43" r="3"/>
+<path d="M56 48Q62 45 68 48L62 54Z" fill="#ef9432"/>
+<path d="M40 99q13-5 17 4q-8 6-20 2ZM69 102q10-9 20-2l3 5q-14 4-23-3Z" fill="#302f36"/></g>`;
+const summary = `My ${year} · @mie-intel. ${total.toLocaleString("en-US")} contributions, ${longest}-day longest streak. Best month ${month}, best weekday ${day}. ${activity.stars} stars. Primary languages by repository: ${langs.map(([name, n]) => name + " " + Math.round((100 * n) / repoCount) + "%").join(", ")}. Through ${activity.asOf}.`;
+markup.push(
+  await card(
+    "year",
+    840,
+    982,
+    summary,
+    [
+      box(0, 0, 840, 982, 28, ink),
+      avatar,
+      label(172, 52, "POLIKARPUS ARYA PRADHANIKA", paper, 16),
+      big(166, 115, "My " + year, 80, paper),
+      label(173, 150, "@mie-intel", "#ccbaff"),
+      box(24, 174, 438, 222, 28, lime),
+      label(47, 215, "CONTRIBUTIONS"),
+      big(42, 315, total.toLocaleString("en-US"), total >= 100000 ? 76 : 100),
+      monthlyBars,
+      box(476, 174, 340, 222, 28, pink),
+      label(498, 215, "LONGEST STREAK"),
+      big(493, 307, longest, 99),
+      type(499, 334, "days in a row", 23),
+      streakMarks,
+      mini(24, 266, lilac, "BEST MONTH", month, ink),
+      mini(304, 238, orange, "BEST DAY", day, ink),
+      mini(556, 260, blue, "STARS", activity.stars, paper),
+      spark(778, 452, 0.85, paper),
+      label(27, 618, "LANGUAGES", paper),
+      end(812, 617, "Primary language by repository", 18),
+      '<defs><clipPath id="bar"><rect x="26" y="641" width="788" height="28" rx="10"/></clipPath></defs>',
+      `<g clip-path="url(#bar)">${segments}</g>`,
+      legend,
+      '<rect x="25" y="762" width="790" height="50" rx="18" fill="none" stroke="#66645e" stroke-width="2"/>',
+      label(44, 794, "ACTIVITY CALENDAR", paper, 16),
+      end(
+        795,
+        795,
+        activity.days.filter((n) => n > 0).length + " active days",
+        20,
+      ),
+      cells,
+      label(28, 955, "GITHUB  /  YEAR IN REVIEW", "#b4b1ac", 14),
+      end(811, 955, activity.asOf, 15, "#b4b1ac"),
+    ].join("\n"),
+  ),
+);
+
+const bio = profile.toolkit
+  .map(
+    ([category, items], i) =>
+      label(30, 197 + i * 37, category.toUpperCase(), lilac, 15) +
+      type(228, 197 + i * 37, items, 18, paper),
+  )
+  .join("");
+markup.push(
+  await card(
+    "toolkit",
+    840,
+    378,
+    "Developer & lifelong learner. " +
+      profile.intro +
+      " " +
+      profile.toolkit.map((row) => row.join(": ")).join(". "),
+    box(0, 0, 840, 378, 26, ink) +
+      label(30, 43, "TOOLKIT", lime) +
+      big(26, 97, "Developer & lifelong learner", 51, paper) +
+      type(30, 141, profile.intro, 21, paper) +
+      bio,
+  ),
+);
+const levels = [
+  ["Solved", leetcode.solved, lime],
+  ["Easy", leetcode.easy, lilac],
+  ["Medium", leetcode.medium, orange],
+  ["Hard", leetcode.hard, pink],
+];
+markup.push(
+  await card(
+    "leetcode",
+    840,
+    177,
+    "LeetCode · " + levels.map(([l, n]) => l + " " + n).join(", "),
+    box(0, 0, 840, 177, 26, ink) +
+      label(28, 40, "LEETCODE", paper) +
+      levels
+        .map(
+          ([l, n, c], i) =>
+            box(24 + 200 * i, 56, 190, 100, 16, c) +
+            label(38 + 200 * i, 84, l.toUpperCase(), ink, 15) +
+            big(37 + 200 * i, 139, n, 49),
+        )
+        .join(""),
+  ),
+);
 
 function wrap(value, limit) {
   const lines = [];
-  let line = '';
   for (const word of value.trim().split(/\s+/)) {
-    if (line && line.length + word.length + 1 > limit) {
-      lines.push(line);
-      line = '';
-    }
-    line = line ? `${line} ${word}` : word;
+    if (lines.length && lines.at(-1).length + word.length + 1 <= limit)
+      lines[lines.length - 1] += " " + word;
+    else lines.push(word);
   }
-  if (line) lines.push(line);
   return lines;
 }
-
-function experienceCard(experience, theme) {
-  const roleLines = wrap(experience.role, 36);
-  const organizationLines = wrap(experience.organization, 52);
-  const detailLines = [
-    ...organizationLines,
-    ...(experience.period ? wrap(experience.period, 52) : []),
-    ...(experience.description ? wrap(experience.description, 64) : []),
-  ];
-  const roleStart = 80;
-  const detailStart = roleStart + (roleLines.length - 1) * 37 + 37;
-  const height = detailStart + (detailLines.length - 1) * 30 + 28;
-  const roleText = roleLines.map((line, index) =>
-    `    <text x="38" y="${roleStart + index * 37}" font-size="36" font-weight="800" letter-spacing="-.7" fill="${theme.text}">${escape(line)}</text>`);
-  const details = detailLines.map((line, index) =>
-    `    <text x="38" y="${detailStart + index * 30}" font-size="23" fill="${theme.muted}">${escape(line)}</text>`);
-  const arrow = experience.url ? `    <circle cx="792" cy="42" r="21" fill="${theme.glow}"/>\n    <path d="M784 50l16-16m-13 0h13v13" fill="none" stroke="${theme.green}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : '';
-
-  return svg(height, `${experience.role} at ${experience.organization}`, `    <rect x="1" y="1" width="838" height="${height - 2}" rx="20" fill="${theme.background}" stroke="${theme.edge}"/>
-<rect x="16" y="20" width="6" height="${height - 40}" rx="3" fill="${theme.green}"/>
-    <text x="38" y="35" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="2" fill="${theme.green}">WORK EXPERIENCE</text>
-${roleText.join('\n')}
-${details.join('\n')}
-${arrow}`);
-}
-
-function picture(name, alt, url) {
-  const markup = `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/${name}-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/${name}-light.svg">
-  <img alt="${escape(alt)}" src="./assets/profile/${name}-light.svg" width="100%">
-</picture>`;
-  return url ? `<a href="${escape(url)}">${markup}</a>` : markup;
-}
-
-const experiences = JSON.parse(await readFile(resolve(root, 'data/experience.json'), 'utf8'));
-const { leetcode } = JSON.parse(await readFile(resolve(root, 'stats.json'), 'utf8'));
 const ids = new Set();
-for (const experience of experiences) {
-  if (typeof experience.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(experience.id) || ids.has(experience.id)) {
-    throw new Error(`Experience IDs must be unique lowercase slugs: ${experience.id}`);
-  }
-  if (!experience.role?.trim() || !experience.organization?.trim()) {
-    throw new Error(`Role and organization are required for ${experience.id}`);
-  }
-  if (experience.url && !/^https:\/\//.test(experience.url)) {
-    throw new Error(`Use an HTTPS URL for ${experience.id}`);
-  }
-  ids.add(experience.id);
+for (const [i, job] of experience.entries()) {
+  if (
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(job.id) ||
+    ids.has(job.id) ||
+    !job.role?.trim() ||
+    !job.organization?.trim() ||
+    (job.url && !job.url.startsWith("https://"))
+  )
+    throw new Error("Invalid experience: " + job.id);
+  ids.add(job.id);
+  const color = [lilac, orange][i % 2];
+  const roles = wrap(job.role, 29);
+  const details = [job.organization, job.period, job.description]
+    .filter(Boolean)
+    .flatMap((s) => wrap(s, 55));
+  const h = 116 + (roles.length - 1) * 46 + details.length * 29;
+  markup.push(
+    await card(
+      "experience-" + job.id,
+      840,
+      h,
+      [job.role, ...details].join(" — "),
+      box(0, 0, 840, h, 26, color) +
+        label(30, 37, "WORK EXPERIENCE", ink, 15) +
+        roles.map((s, j) => big(27, 88 + j * 46, s, 46)).join("") +
+        details
+          .map((s, j) => type(30, 75 + roles.length * 46 + j * 29, s, 23))
+          .join("") +
+        (job.url ? type(770, 64, "↗", 42) : ""),
+      job.url,
+    ),
+  );
 }
-
-await mkdir(assets, { recursive: true });
-for (const [name, theme] of Object.entries(themes)) {
-  await writeFile(resolve(assets, `hero-${name}.svg`), hero(theme, leetcode, experiences.length));
-  for (const experience of experiences) {
-    await writeFile(resolve(assets, `experience-${experience.id}-${name}.svg`), experienceCard(experience, theme));
+for (const row of profile.links) {
+  const cards = [];
+  for (const [name, title, url] of row) {
+    cards.push(
+      await card(
+        name,
+        360,
+        78,
+        title,
+        box(1, 1, 358, 76, 16, ink) +
+          label(20, 47, title, paper, 19) +
+          type(316, 50, "↗", 30, lime),
+        url,
+        row.length === 2 ? "49%" : "32%",
+      ),
+    );
   }
+  markup.push(cards.join("\n"));
 }
-
-const career = experiences.map((experience) => {
-  const alt = [experience.role, experience.organization, experience.period, experience.description].filter(Boolean).join(' — ');
-  return picture(`experience-${experience.id}`, alt, experience.url);
-}).join('\n\n');
-
-const readmePath = resolve(root, 'README.md');
-const readme = await readFile(readmePath, 'utf8');
-const start = '<!-- EXPERIENCE:START -->';
-const end = '<!-- EXPERIENCE:END -->';
-if (!readme.includes(start) || !readme.includes(end)) {
-  throw new Error('Missing experience section markers in README.md');
-}
-const updated = `${readme.slice(0, readme.indexOf(start) + start.length)}\n\n${career}\n\n${readme.slice(readme.indexOf(end))}`;
-await writeFile(readmePath, updated);
-console.log(`Generated profile graphics and ${experiences.length} experience cards.`);
+await writeFile(new URL("README.md", root), markup.join("\n\n") + "\n");

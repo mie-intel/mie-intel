@@ -5,9 +5,9 @@ on:
     branches:
       - main
     paths:
-      - data/experience.json
+      - data/**
       - stats.json
-      - scripts/generate-profile.mjs
+      - scripts/*.mjs
       - assets/profile/**
       - README.md
       - .github/workflows/profile.yml
@@ -41,12 +41,17 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - name: Refresh GitHub activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-github.mjs
+
       - name: Generate README and profile graphics
         run: node scripts/generate-profile.mjs
 
       - name: Commit and push generated files
         run: |
-          git add -- README.md assets/profile
+          git add -- README.md assets/profile data/github.json
           if git diff --cached --quiet; then
             echo 'Profile is already up to date.'
             exit 0

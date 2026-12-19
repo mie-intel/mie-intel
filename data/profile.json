@@ -1,0 +1,56 @@
+{
+  "intro": "I build for the web with React and Next.js and solve problems in C++.",
+  "toolkit": [
+    [
+      "Languages",
+      "C++ · JavaScript · HTML · Markdown"
+    ],
+    [
+      "Web",
+      "React · Next.js · Tailwind CSS · React Hook Form · GSAP · Socket.IO"
+    ],
+    [
+      "Backend & data",
+      "Firebase · Supabase · Strapi"
+    ],
+    [
+      "Platform & tooling",
+      "Vercel · Webpack · npm · Yarn · Git · GitHub"
+    ],
+    [
+      "Design",
+      "Figma · Canva"
+    ]
+  ],
+  "links": [
+    [
+      [
+        "website",
+        "Personal website",
+        "https://paryapradhanika.my.id"
+      ],
+      [
+        "terminal",
+        "Terminal config",
+        "./config/"
+      ]
+    ],
+    [
+      [
+        "repositories",
+        "Repositories",
+        "https://github.com/mie-intel?tab=repositories"
+      ],
+      [
+        "linkedin",
+        "LinkedIn",
+        "https://linkedin.com/in/paryapradhanika"
+      ],
+      [
+        "instagram",
+        "Instagram",
+        "https://instagram.com/paryapradhanika"
+      ]
+    ]
+  ]
+}
