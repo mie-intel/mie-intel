@@ -1,4 +1,4 @@
-<img src="./assets/profile/year.svg" width="100%" alt="mieintel. 1,832 contributions, 17-day longest streak. Best month May, best weekday Mon. 8 stars. Primary languages by repository: JavaScript 25%, TypeScript 17%, Python 15%, C++ 10%, Rust 6%, Other 27%. Through 2026-12-24.">
+<img src="./assets/profile/year.svg" width="100%" alt="mieintel. 1,832 contributions, 17-day longest streak. Best month May, best weekday Mon. 8 stars. Primary languages by repository: JavaScript 25%, TypeScript 17%, Python 15%, C++ 10%, Rust 6%, Other 27%. Through 2026-12-25.">
 
 <img src="./assets/profile/toolkit.svg" width="100%" alt="Developer &amp; lifelong learner. I build software and explore new ways to solve everyday problems. Languages: C++ · JavaScript · HTML · Markdown. Web: React · Next.js · Tailwind CSS · React Hook Form · GSAP · Socket.IO. Backend &amp; data: Firebase · Supabase · Strapi. Platform &amp; tooling: Vercel · Webpack · npm · Yarn · Git · GitHub. Design: Figma · Canva">
 
